@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aethera | Devices</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #202725;
+    color: #E9E2D6;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #171D1B;
+    padding: 25px;
+    flex-shrink: 0;
+}
+
+.logo {
+    color: #B6A184;
+    font-size: 23px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.sidebar p {
+    color: #A9A99D;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    margin: 8px 0;
+    color: #E9E2D6;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #B6A184;
+    color: #202725;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+header {
+    border-bottom: 1px solid #59615B;
+    padding-bottom: 20px;
+}
+
+header h1,
+h2 {
+    color: #B6A184;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.device-card {
+    background: #303A35;
+    border: 1px solid #536057;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.device-card h2 {
+    color: #B6A184;
+}
+
+.device-card p {
+    color: #C5C2B8;
+}
+
+.indicator {
+    display: inline-block;
+    background: #78877D;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 55px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #59615B;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: #F8F6F1;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+.switch input:checked + .slider {
+    background: #B6A184;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(27px);
+}
+
+.state {
+    color: #C5C2B8;
+}
+
+.switch input:checked ~ .state:after {
+    content: "ON";
+    color: #A7C1A9;
+}
+
+.switch input:not(:checked) ~ .state:after {
+    content: "OFF";
+    color: #D5A6A0;
+}
+
+footer {
+    margin-top: 40px;
+    border-top: 1px solid #59615B;
+    text-align: center;
+    padding: 20px;
+    color: #A9A99D;
+}
+
+@media(max-width:700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">AETHERA</div>
+
+    <p>SMART HOME SYSTEM</p>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="devices.html" class="active">Devices</a>
+        <a href="history.html">Sensor History</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<header>
+    <h1>Device Management</h1>
+    <p>Monitor and manage your smart home devices.</p>
+</header>
+
+<section>
+
+    <h2>CONNECTED DEVICES</h2>
+
+    <div class="grid">
+
+        <article class="device-card">
+
+            <h2>01. Smart Lighting</h2>
+
+            <p>Living Room Light</p>
+
+            <span class="indicator">DEVICE ONLINE</span>
+
+            <br><br>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+                <span class="state"></span>
+            </label>
+
+            <p>Lighting Control</p>
+
+        </article>
+
+        <article class="device-card">
+
+            <h2>02. Smart Fan</h2>
+
+            <p>Bedroom Ceiling Fan</p>
+
+            <span class="indicator">DEVICE ONLINE</span>
+
+            <br><br>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+                <span class="state"></span>
+            </label>
+
+            <p>Fan Control</p>
+
+        </article>
+
+        <article class="device-card">
+
+            <h2>03. Smart AC</h2>
+
+            <p>Master Bedroom AC</p>
+
+            <span class="indicator">DEVICE ONLINE</span>
+
+            <br><br>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+                <span class="state"></span>
+            </label>
+
+            <p>Air Conditioner Control</p>
+
+        </article>
+
+        <article class="device-card">
+
+            <h2>04. Smart Sensor</h2>
+
+            <p>Room Temperature Sensor</p>
+
+            <span class="indicator">DEVICE ONLINE</span>
+
+            <br><br>
+
+            <h3>26°C</h3>
+
+            <p>Current Temperature Reading</p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 AETHERA SMART HOME</p>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
